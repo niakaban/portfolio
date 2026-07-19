@@ -1,0 +1,508 @@
+/* =========================================================
+   DESIGN TOKENS
+========================================================= */
+:root {
+  --bg: #0B0F1A;
+  --bg-panel: #131A2B;
+  --border: #232B3D;
+  --text: #E5E7EB;
+  --text-soft: #9eafa7;
+  --accent: #00D9C3;
+  --accent-soft: rgba(0, 217, 195, 0.12);
+
+  --font-mono: "JetBrains Mono", monospace;
+  --font-body: "Space Grotesk", sans-serif;
+
+  --radius: 5px;
+  --max-width: 1000px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+
+/* =========================================================
+   NAV
+========================================================= */
+.nav {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 28px 24px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.nav__avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--accent);
+  margin-bottom: 20px;
+  display: block;
+}
+
+.nav__brand {
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+  gap: 5px; /* ubah ke angka lain (misal 8px) kalau nanti berubah pikiran mau ada jarak dikit */
+}
+
+.nav__brand-dot { color: var(--accent); }
+
+.nav__links {
+  display: flex;
+  gap: 24px;
+}
+.nav__links a {
+  text-decoration: none;
+  font-size: 18px;
+  color: var(--text-soft);
+  transition: color 0.15s ease;
+}
+.nav__links a:hover { color: var(--accent); }
+
+.nav__icons {
+  display: flex;
+  gap: 14px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+.nav__icons a {
+  text-decoration: none;
+  color: var(--text-soft);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.nav__icons a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* =========================================================
+   HERO — bio text | dino dot-grid (now a real visible panel,
+   not a faint background layer)
+========================================================= */
+.hero {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 72px 24px;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.hero__tag {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  color: var(--accent);
+  margin: 0 0 16px;
+}
+
+.hero__title {
+  font-family: var(--font-body);
+  font-size: clamp(36px, 5vw, 52px);
+  font-weight: 700;
+  margin: 0 0 20px;
+  color: var(--text);
+}
+.accent { color: var(--accent); }
+
+.hero__bio {
+  color: var(--text-soft);
+  font-size: 17px;
+  max-width: 480px;
+  margin: 0 0 28px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  color: var(--accent);
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.btn:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+.btn--large {
+  padding: 14px 28px;
+  font-size: 15px;
+  margin-bottom: 24px;
+}
+
+/* Dino dot-grid panel — same card treatment as the code-window,
+   so it reads as a deliberate visual, not a background texture. */
+.dino-panel {
+  background: var(--bg);
+  border-radius: var(--radius);
+  padding: 12px;
+  height: 340px;
+}
+
+.dino-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* =========================================================
+   STACK SHOWCASE — the original code-window (unchanged),
+   now paired with the orbit graphic side by side.
+========================================================= */
+.showcase {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px 72px;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 48px;
+  align-items: center;
+}
+
+/* Code window visual — untouched from the original version */
+.code-window {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+}
+
+.code-window__bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.dot { width: 10px; height: 10px; border-radius: 50%; }
+.dot--red { background: #FF5F56; }
+.dot--yellow { background: #FFBD2E; }
+.dot--green { background: #27C93F; }
+
+.code-window__filename {
+  margin-left: 8px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-soft);
+}
+
+.code-window__body {
+  margin: 0;
+  padding: 24px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.8;
+  overflow-x: auto;
+}
+.c-kw { color: #C792EA; }
+.c-var { color: #82AAFF; }
+.c-key { color: #F07178; }
+.c-str { color: var(--accent); }
+.c-bool { color: #F78C6C; }
+
+/* =========================================================
+   ORBIT — 5 tech icons evenly spaced in a circle (72° apart),
+   orbiting a fixed center logo.
+========================================================= */
+.orbit {
+  width: 380px;
+  height: 380px;
+  margin: 0 auto;
+  position: relative;
+  animation: rotate-orbit 25s linear infinite;
+}
+
+@keyframes rotate-orbit {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Cancels the parent's rotation for each child so the center logo and
+   icon labels stay upright and readable while they travel around the
+   circle — same duration as the parent, running in reverse. */
+@keyframes counter-rotate {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to   { transform: translate(-50%, -50%) rotate(-360deg); }
+}
+
+.center-logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 95px;
+  height: 95px;
+  border-radius: 50%;
+  background: var(--bg-panel);
+  border: 3px solid var(--border);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 28px;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  box-shadow: 0 0 25px rgba(0, 217, 195, 0.25);
+  animation: counter-rotate 25s linear infinite;
+}
+
+.icon {
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border-radius: 50%;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 12px;
+  font-family: var(--font-body);
+  font-weight: 500;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  /* Positions (top/left) are set inline per icon in the HTML — each is a
+     point on a circle of radius 150px around the orbit's center, spaced
+     exactly 72° apart (360° / 5 icons). translate(-50%, -50%) centers the
+     icon ON that point, and counter-rotate keeps the label upright. */
+  animation: counter-rotate 25s linear infinite;
+}
+
+.icon:hover {
+  animation-play-state: paused; /* lets the hover scale below actually show, instead of being overridden every frame by the orbit animation */
+  transform: translate(-50%, -50%) scale(1.15);
+  border-color: var(--accent);
+  box-shadow: 0 0 20px rgba(0, 217, 195, 0.3);
+}
+
+/* =========================================================
+   SECTION TITLE
+========================================================= */
+.section-title {
+  font-family: var(--font-body);
+  font-size: 28px;
+  font-weight: 700;
+  margin: 0 0 32px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.section-title__prefix {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  color: var(--accent);
+}
+
+/* =========================================================
+   PROJECTS
+========================================================= */
+.projects {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 40px 24px 64px;
+}
+
+.project-card {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 32px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin-bottom: 28px;
+  transition: border-color 0.2s ease;
+}
+.project-card:hover { border-color: var(--accent); }
+
+.project-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.project-card__media {
+  background:
+    linear-gradient(var(--bg-panel), var(--bg-panel)),
+    repeating-linear-gradient(45deg, #1B2436, #1B2436 10px, #182032 10px, #182032 20px);
+  background-blend-mode: overlay;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  min-height: 180px;
+}
+
+.project-card__media-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-soft);
+  text-align: center;
+}
+
+.project-card__body { padding: 24px 24px 24px 0; }
+
+.project-card__meta {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--accent);
+  margin: 0 0 6px;
+}
+
+.project-card__body h3 {
+  font-size: 20px;
+  margin: 0 0 12px;
+}
+
+.project-card__body p {
+  color: var(--text-soft);
+  font-size: 14px;
+  margin: 0 0 16px;
+}
+
+.project-card__tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  margin: 0 0 18px;
+}
+.project-card__tags li {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  padding: 4px 10px;
+  border-radius: 100px;
+}
+
+.project-card__links { display: flex; gap: 20px; }
+.project-card__links a {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  text-decoration: none;
+  color: var(--text);
+  border-bottom: 1px solid var(--accent);
+}
+
+/* =========================================================
+   SKILLS
+========================================================= */
+.skills {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 40px 24px 72px;
+}
+
+.skills__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.skill-group {
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  transition: border-color 0.2s ease;
+}
+
+.skill-group:hover { border-color: var(--accent); }
+
+.skill-group h4 {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin: 0 0 8px;
+}
+.skill-group p { font-size: 14px; margin: 0; color: var(--text); }
+
+/* =========================================================
+   CONTACT
+========================================================= */
+.contact {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 40px 24px 96px;
+  text-align: center;
+}
+
+.contact .section-title { justify-content: center; }
+
+.contact__lead {
+  color: var(--text-soft);
+  margin: 0 0 32px;
+}
+
+.contact__links {
+  margin-top: 28px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+}
+.contact__links a {
+  text-decoration: none;
+  color: var(--text-soft);
+}
+.contact__links a:hover { color: var(--accent); }
+
+.contact__copyright {
+  margin-top: 40px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #4B5468;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+@media (max-width: 800px) {
+  .hero { grid-template-columns: 1fr; }
+  .showcase { grid-template-columns: 1fr; }
+  .orbit { transform: scale(0.85); margin: 0 auto; }
+  .project-card { grid-template-columns: 1fr; }
+  .project-card__body { padding: 20px; }
+  .skills__grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+  .orbit, .center-logo, .icon { animation: none !important; }
+}

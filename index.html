@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nia Kaban</title>
+<link rel="icon" type="image/png" href="niaa_icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+</head>
+<body>
+
+  <header class="nav">
+  <div class="nav__brand">
+  <img src="nia_photo.jpeg" class="nav__avatar">
+</div>
+    <nav class="nav__links">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav__icons">
+  <a href="mailto:niaekless@gmail.com" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+  <a href="https://github.com/niakaban" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+  <a href="https://www.linkedin.com/in/niakabann" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+</div>
+  </header>
+
+  <main>
+
+    <!-- ===== HERO — bio text beside the dino dot-grid ===== -->
+    <section class="hero" id="about">
+      <div class="hero__text">
+      
+        <p class="hero__tag">// front-end enthusiast</p>
+        <h1 class="hero__title">&gt; Hi, I'm <span class="accent">Nia</span> 👩🏻‍💻</h1>
+        <p class="hero__bio">
+          Compsci student at Amikom University, currently exploring modern web tech.
+          I enjoy learning and building mini projects to sharpen my craft.
+        </p>
+      </div>
+
+      <div class="dino-panel" aria-hidden="true">
+        <canvas id="dino-canvas" class="dino-canvas"></canvas>
+      </div>
+    </section>
+
+    <!-- ===== STACK SHOWCASE — the original code-window, paired with the orbit ===== -->
+    <section class="showcase">
+      <div class="hero__visual" aria-hidden="true">
+        <div class="code-window">
+          <div class="code-window__bar">
+            <span class="dot dot--red"></span>
+            <span class="dot dot--yellow"></span>
+            <span class="dot dot--green"></span>
+            <span class="code-window__filename">about-me.js</span>
+          </div>
+          <pre class="code-window__body"><code><span class="c-kw">const</span> <span class="c-var">developer</span> = {
+  <span class="c-key">name</span>: <span class="c-str">"Nia Eklesia Br Kaban"</span>,
+  <span class="c-key">role</span>: <span class="c-str">"Front-End Developer"</span>,
+  <span class="c-key">status</span>: <span class="c-str">"open to internships"</span>,
+  <span class="c-key">stack</span>: [<span class="c-str">"HTML"</span>, <span class="c-str">"CSS"</span>, <span class="c-str">"JS"</span>],
+  <span class="c-key">learning</span>: <span class="c-bool">true</span>,
+};</code></pre>
+        </div>
+      </div>
+
+      <div class="orbit">
+        <div class="center-logo">&lt;/&gt;</div>
+        <div class="icon icon--html" style="top:40px; left:190px;">HTML</div>
+        <div class="icon icon--js" style="top:143.65px; left:332.66px;">JS</div>
+        <div class="icon icon--figma" style="top:311.35px; left:278.17px;">Figma</div>
+        <div class="icon icon--git" style="top:311.35px; left:101.83px;">GitHub</div>
+        <div class="icon icon--css" style="top:143.65px; left:47.34px;">CSS</div>
+      </div>
+    </section>
+
+    <!-- ===== PROJECTS ===== -->
+    <section class="projects" id="projects">
+      <h2 class="section-title"><span class="section-title__prefix">01.</span> Projects</h2>
+
+      <article class="project-card">
+        <div class="project-card__media">
+          <img src="buku_kas.png" alt="Buku Kas" class="project-card__image">
+        </div>
+        <div class="project-card__body">
+          <p class="project-card__meta">Personal project</p>
+          <h3>Personal Expense Tracker</h3>
+          <p>
+            A client-side expense and budget tracker — persistent storage via localStorage,
+            real-time balance calculation, and a Chart.js breakdown of spending by category.
+          </p>
+          <ul class="project-card__tags">
+            <li>JavaScript</li>
+            <li>localStorage</li>
+            <li>Chart.js</li>
+          </ul>
+          <div class="project-card__links">
+            <a href="https://buku-kas-bay.vercel.app" target="_blank" rel="noopener">Live Demo ↗</a>
+            <a href="https://github.com/niakaban/buku_kas" target="_blank" rel="noopener">Source ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-card__media">
+          <img src="figma.png" alt="Kindergarten Enrollment System" class="project-card__image">
+        </div>
+        <div class="project-card__body">
+          <p class="project-card__meta">Group coursework — UI/UX Design</p>
+          <h3>Kindergarten Enrollment System</h3>
+          <p>
+            Designed the full UI/UX for a kindergarten enrollment platform — public registration
+            flow and admin/principal dashboards — as sole designer on the team.
+          </p>
+          <ul class="project-card__tags">
+            <li>Figma</li>
+            <li>UI/UX Design</li>
+          </ul>
+          <div class="project-card__links">
+            <a href="https://www.figma.com/design/zdch5gN7tV6IScP9NuwCi4/M2DevTPDB" target="_blank" rel="noopener">View on Figma ↗</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ===== SKILLS ===== -->
+    <section class="skills" id="skills">
+      <h2 class="section-title"><span class="section-title__prefix">02.</span> Skills</h2>
+      <div class="skills__grid">
+        <div class="skill-group">
+          <h4>Languages</h4>
+          <p>HTML, CSS, JavaScript, Python (fundamentals)</p>
+        </div>
+        <div class="skill-group">
+          <h4>Tools</h4>
+          <p>GitHub, VS Code, Figma, Google Colab, Vercel</p>
+        </div>
+        <div class="skill-group">
+          <h4>Other Interests</h4>
+          <p>Machine Learning, UI/UX Design</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== CONTACT ===== -->
+    <footer class="contact" id="contact">
+      <h2 class="section-title"><span class="section-title__prefix">03.</span> Contact</h2>
+      <p class="contact__lead">Open to front-end development internship opportunities.</p>
+      <a href="mailto:niaekless@gmail.com" class="btn btn--large">
+        <i class="fa-solid fa-envelope"></i></span> Let's get in touch
+      </a>
+      <div class="contact__links">
+        <a href="https://github.com/niakaban" target="_blank" rel="noopener">GitHub</a>
+        <span>·</span>
+        <a href="https://www.linkedin.com/in/niakabann" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <p class="contact__copyright">© <span id="year"></span> Nia Eklesia Br Kaban</p>
+    </footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
